@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>붕어빵 노점</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-DbcgmFPm.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CqkAsLqL.css">
+  <script type="module" crossorigin src="./assets/index-CQ-JHBwH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CUUnWVE_.css">
 </head>
 <body>
 <div class="splash" id="splash"><div class="logo">붕어빵<br>노점</div><p>노점 여는 중…</p></div>
@@ -27,8 +27,9 @@
       <defs><radialGradient id="lamp"><stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs>
       <rect width="360" height="210" fill="#231a1f"/>
       <g fill="#30242a"><rect x="0" y="40" width="60" height="170"/><rect x="62" y="20" width="50" height="190"/><rect x="250" y="30" width="56" height="180"/><rect x="308" y="54" width="52" height="156"/></g>
-      <g fill="#ffd36b" opacity=".35"><rect x="12" y="60" width="8" height="10"/><rect x="74" y="44" width="8" height="10"/><rect x="92" y="80" width="8" height="10"/><rect x="262" y="52" width="8" height="10"/><rect x="320" y="74" width="8" height="10"/><rect x="284" y="98" width="8" height="10"/></g>
-      <circle cx="180" cy="70" r="120" fill="url(#lamp)"/>
+      <g id="walkers"></g>
+      <g class="wins" fill="#ffd36b" opacity=".35"><rect x="12" y="60" width="8" height="10"/><rect x="74" y="44" width="8" height="10"/><rect x="92" y="80" width="8" height="10"/><rect x="262" y="52" width="8" height="10"/><rect x="320" y="74" width="8" height="10"/><rect x="284" y="98" width="8" height="10"/></g>
+      <circle class="glow" cx="180" cy="70" r="120" fill="url(#lamp)"/>
       <rect x="66" y="40" width="5" height="120" fill="#5c3b26"/><rect x="289" y="40" width="5" height="120" fill="#5c3b26"/>
       <path d="M48 46 L180 12 L312 46 Z" fill="#e8562a"/>
       <path d="M48 46 L312 46 L312 54 Q295 64 278 54 Q261 64 244 54 Q227 64 210 54 Q193 64 176 54 Q159 64 142 54 Q125 64 108 54 Q91 64 74 54 Q57 64 48 54 Z" fill="#c8431d"/>
@@ -42,6 +43,9 @@
     <button class="cust" data-s="0" style="left:3%" hidden></button>
     <button class="cust" data-s="1" style="left:35%" hidden></button>
     <button class="cust" data-s="2" style="left:67%" hidden></button>
+    <div class="flash" id="flash"></div>
+    <div class="slam" id="slam" aria-live="polite"></div>
+    <div class="shutter" id="shutter"><span>준비 중</span></div>
   </section>
   <section class="grill" id="grill"></section>
   <div class="row pumprow"><button class="pump" id="pump" aria-label="반죽 펌프 누르기"><svg viewBox="0 0 40 40" width="30" height="30"><rect x="12" y="16" width="16" height="20" rx="3" fill="#fbf1e3"/><rect class="hd" x="9" y="5" width="22" height="6" rx="3" fill="#e8562a"/><rect class="rod" x="18" y="10" width="4" height="7" fill="#c8b9a8"/><path d="M28 24h6v6" stroke="#fbf1e3" stroke-width="3" fill="none" stroke-linecap="round"/></svg>펌프</button><div class="tank"><i id="tankbar"></i><span id="tankTxt">반죽 8/8</span></div><button class="petspot" id="petSpot" aria-label="노점 친구 쓰다듬기"></button></div>

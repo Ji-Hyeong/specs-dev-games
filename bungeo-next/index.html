@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <script type="module">import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js"; window.__osSDK = createSDK();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>붕어빵 노점</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-CjIvVXfc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Xb9c7uyJ.css">
+</head>
+<body>
+<div class="splash" id="splash"><div class="logo">붕어빵<br>노점</div><p>노점 여는 중…</p></div>
+<div class="app" id="app">
+  <header class="hud">
+    <button class="ico" id="setBtn" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <span class="day" id="day">1일째</span>
+    <span class="money" id="money">₩0</span>
+  </header>
+  <div class="goalrow">
+    <div class="track" aria-label="오늘 남은 장사 시간"><i id="tbar"></i></div>
+    <div class="sub"><span id="today">오늘 매출 ₩0</span><span id="goal">목표 ₩0</span><span id="tleft">60초</span></div>
+  </div>
+
+  <section class="scene" id="scene">
+    <svg viewBox="0 0 360 210" aria-hidden="true">
+      <defs><radialGradient id="lamp"><stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs>
+      <rect width="360" height="210" fill="#231a1f"/>
+      <g fill="#30242a"><rect x="0" y="40" width="60" height="170"/><rect x="62" y="20" width="50" height="190"/><rect x="250" y="30" width="56" height="180"/><rect x="308" y="54" width="52" height="156"/></g>
+      <g fill="#ffd36b" opacity=".35"><rect x="12" y="60" width="8" height="10"/><rect x="74" y="44" width="8" height="10"/><rect x="92" y="80" width="8" height="10"/><rect x="262" y="52" width="8" height="10"/><rect x="320" y="74" width="8" height="10"/><rect x="284" y="98" width="8" height="10"/></g>
+      <circle cx="180" cy="70" r="120" fill="url(#lamp)"/>
+      <rect x="66" y="40" width="5" height="120" fill="#5c3b26"/><rect x="289" y="40" width="5" height="120" fill="#5c3b26"/>
+      <path d="M48 46 L180 12 L312 46 Z" fill="#e8562a"/>
+      <path d="M48 46 L312 46 L312 54 Q295 64 278 54 Q261 64 244 54 Q227 64 210 54 Q193 64 176 54 Q159 64 142 54 Q125 64 108 54 Q91 64 74 54 Q57 64 48 54 Z" fill="#c8431d"/>
+      <rect x="100" y="19" width="160" height="25" rx="6" fill="#fbf1e3"/>
+      <text id="signTxt" x="180" y="38" text-anchor="middle" font-family="Black Han Sans,sans-serif" font-size="16" fill="#c8431d">붕어빵 1개 700원</text>
+      <line x1="180" y1="54" x2="180" y2="66" stroke="#3a2a2c" stroke-width="1.5"/><circle cx="180" cy="70" r="5" fill="#ffd36b"/>
+      <g stroke="#fbf1e3" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".35"><path d="M140 150 q-6 -12 0 -24 q6 -12 0 -24"/><path d="M220 150 q6 -12 0 -24 q-6 -12 0 -24"/></g>
+      <rect x="30" y="168" width="300" height="42" fill="#9a5b34"/><rect x="30" y="168" width="300" height="6" fill="#b87445"/>
+      <g class="snow" fill="#fbf1e3" id="snow"></g>
+    </svg>
+    <button class="cust" data-s="0" style="left:3%" hidden></button>
+    <button class="cust" data-s="1" style="left:35%" hidden></button>
+    <button class="cust" data-s="2" style="left:67%" hidden></button>
+  </section>
+  <section class="grill" id="grill"></section>
+
+  <div class="row"><span class="lab">넣을 속재료</span><div id="fils" class="fils"></div></div>
+  <div class="row"><span class="lab">진열대 · 손님을 탭하면 주문한 만큼 건네요</span><div class="rack" id="rack"></div></div>
+  <div class="coach" id="coach" hidden></div>
+
+  <section class="quest">
+    <h2>오늘의 미션 <button class="link" id="bookBtn">손님 도감</button></h2>
+    <div id="missions"></div>
+  </section>
+
+  <section class="shop">
+    <h2>노점 꾸리기 <small id="shopNote">장사가 끝나면 살 수 있어요</small></h2>
+    <div id="shop"></div>
+  </section>
+</div>
+<div class="ready" id="ready" hidden><div class="in"><p id="readyTxt"></p><div class="rb"><button class="pri" id="startBtn">장사 시작</button><button id="rushBtn">광고 보고 손님 몰려오기</button></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="modal" hidden><div class="card" id="mcard" role="dialog" aria-modal="true"></div></div>
+</body>
+</html>

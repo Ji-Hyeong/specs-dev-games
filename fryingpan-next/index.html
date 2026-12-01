@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <script type="module">import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js"; window.__osSDK = createSDK();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>프라이팬 용사 키우기</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-Cha3Fy37.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B-vyrfOO.css">
+</head>
+<body>
+<div class="splash" id="splash"><div class="logo">프라이팬<br><span>용사 키우기</span></div><p>주방 불 켜는 중...</p></div>
+<div class="app" id="app">
+  <header class="hud">
+    <button class="btn w sq" id="setBtn" aria-label="설정"></button>
+    <div class="stagepill"><b id="stage">채소 시장 1-1</b><div class="waves" id="waves"></div></div>
+    <div class="curs"><span class="pill" id="goldPill"><i data-ic="coin"></i><b id="gold">0</b></span><span class="pill"><i data-ic="gem"></i><b id="gem">0</b></span></div>
+  </header>
+
+  <section class="battle" id="battle" role="button" aria-label="탭해서 공격">
+    <canvas id="cv" width="192" height="128" aria-hidden="true"></canvas>
+    <div class="bossbar" id="bossbar" hidden><div class="bn"><span id="bossName">보스</span><span id="bossTime">30초</span></div><div class="tr"><i id="bossHp"></i></div><div class="tt"><i id="bossT"></i></div></div>
+    <div class="buffchip" id="buffchip" hidden></div>
+    <button class="btn r mini buffbtn" id="buffBtn"><i data-ic="fire" data-sz="16"></i><span id="buffTxt">광고 보고 버프</span></button>
+    <div class="dunhud" id="dunhud" hidden></div>
+    <div class="blockhint" id="blockhint" hidden>탭해서 막기!</div>
+    <button class="btn r challenge" id="challenge" hidden>보스 도전</button>
+    <div class="banner" id="banner" hidden></div>
+  </section>
+
+  <div class="herobar">
+    <div class="bars">
+      <div class="hp"><i id="hpBar"></i><span id="hpTxt">100 / 100</span></div>
+      <div class="fever" id="feverBox"><i id="feverBar"></i><span id="feverTxt">피버 게이지</span></div>
+    </div>
+    <span class="power"><i data-ic="atk"></i><b id="power">0</b></span>
+  </div>
+  <div class="skills" id="skillbar"></div>
+  <div class="coach" id="coach" hidden></div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="grow" aria-selected="true"><i data-ic="grow" data-sz="24"></i>성장</button>
+    <button role="tab" data-tab="gear" aria-selected="false"><i data-ic="gear" data-sz="24"></i>장비<em class="dotnew" id="gearNew" hidden></em></button>
+    <button role="tab" data-tab="relic" aria-selected="false"><i data-ic="relic" data-sz="24"></i>유물<em class="dotnew" id="relicNew" hidden></em></button>
+    <button role="tab" data-tab="dun" aria-selected="false"><i data-ic="dun" data-sz="24"></i>던전<em class="dotnew" id="dunNew" hidden></em></button>
+    <button role="tab" data-tab="chest" aria-selected="false"><i data-ic="chest" data-sz="24"></i>상자</button>
+    <button role="tab" data-tab="quest" aria-selected="false"><i data-ic="quest" data-sz="24"></i>임무<em class="dotnew" id="questNew" hidden></em></button>
+  </nav>
+
+  <section class="panel" id="p-grow">
+    <div class="phead"><span>골드로 능력치를 올려요</span><button class="btn d mini" id="modeBtn">×1</button></div>
+    <div id="stats"></div>
+    <h3 class="qh">스킬 강화</h3>
+    <div id="skillUp"></div>
+    <div class="fame" id="fame"></div>
+  </section>
+  <section class="panel" id="p-gear" hidden>
+    <div class="slots" id="slots"></div>
+    <div class="gearact"><span class="pill light"><i data-ic="stone"></i><b id="stones">0</b></span><button class="btn w mini" id="autoEq">최고 장비 장착</button><button class="btn w mini" id="bulkDis">일반·고급 분해</button></div>
+    <div class="setinfo" id="setInfo"></div>
+    <div class="inv" id="inv"></div>
+    <h3 class="qh">요리 조수 동료 <small>전투를 도와주고 능력치를 올려줘요</small></h3>
+    <div id="pets"></div>
+  </section>
+  <section class="panel" id="p-relic" hidden>
+    <div class="relhead">
+      <div><b>유물</b><span>뽑을 때마다 새 유물을 얻거나 가진 유물의 레벨이 올라요. 효과는 항상 적용돼요.</span></div>
+      <span class="pill light"><i data-ic="shard"></i><b id="shards">0</b></span>
+    </div>
+    <div class="relbtns"><button class="btn y" id="relic1">1회 뽑기 · 조각 10</button><button class="btn y" id="relic10">10회 뽑기 · 조각 100</button></div>
+    <div class="relics" id="relics"></div>
+    <table class="odds"><caption>유물 뽑기 확률 안내</caption><tbody id="relOdds"></tbody></table>
+    <p class="note">레시피 조각은 보스를 처치하거나, 오늘의 임무를 모두 끝내거나, 가게를 재오픈하면 얻어요. 최대 레벨 유물이 다시 나오면 조각 5개를 돌려드려요.</p>
+  </section>
+  <section class="panel" id="p-dun" hidden>
+    <div class="phead"><span>던전은 매일 입장권 2장이 새로 생겨요. 광고를 보면 하루 1번 더 들어갈 수 있어요.</span></div>
+    <div id="dungeons"></div>
+  </section>
+  <section class="panel" id="p-chest" hidden>
+    <div class="chestart" aria-hidden="true">
+      <div class="rays"></div>
+      <i data-ic="chest" data-sz="108" class="bigchest"></i>
+    </div>
+    <div class="chestbtns">
+      <button class="btn r" id="chest1"><i data-ic="gem"></i>1회 열기 · 50</button>
+      <button class="btn r" id="chest11"><i data-ic="gem"></i>10+1회 열기 · 500</button>
+      <button class="btn w" id="chestAd">광고 보고 무료 상자</button>
+    </div>
+    <table class="odds"><caption>장비 상자 확률 안내</caption><tbody id="odds"></tbody></table>
+    <p class="note">보석은 보스 처치, 임무, 매일 출석으로 받아요. 현금으로 사는 상품은 없어요.</p>
+  </section>
+  <section class="panel" id="p-quest" hidden>
+    <h3 class="qh">메인 임무</h3><div id="mainq"></div>
+    <h3 class="qh">오늘의 임무 <small id="qreset"></small></h3><div id="dailyq"></div>
+    <h3 class="qh">몬스터 도감 <small id="colSum"></small></h3><div class="col" id="col"></div>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="modal" hidden><div class="card" id="mcard" role="dialog" aria-modal="true"></div></div>
+</body>
+</html>

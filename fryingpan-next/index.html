@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>프라이팬 용사 키우기</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-B2xH5iGz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CqGB3kdB.css">
+  <script type="module" crossorigin src="./assets/index-Cbx5POnQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4ypdITGX.css">
 </head>
 <body>
 <div class="splash" id="splash"><div class="logo">프라이팬<br><span>용사 키우기</span></div><p>주방 불 켜는 중...</p></div>
@@ -47,7 +47,7 @@
     <button role="tab" data-tab="gear" aria-selected="false"><i data-ic="gear" data-sz="24"></i>장비<em class="dotnew" id="gearNew" hidden></em></button>
     <button role="tab" data-tab="relic" aria-selected="false"><i data-ic="relic" data-sz="24"></i>유물<em class="dotnew" id="relicNew" hidden></em></button>
     <button role="tab" data-tab="dun" aria-selected="false"><i data-ic="dun" data-sz="24"></i>던전<em class="dotnew" id="dunNew" hidden></em></button>
-    <button role="tab" data-tab="chest" aria-selected="false"><i data-ic="chest" data-sz="24"></i>상자</button>
+    <button role="tab" data-tab="chest" aria-selected="false"><i data-ic="chest" data-sz="24"></i>주방<em class="dotnew" id="chestNew" hidden></em></button>
     <button role="tab" data-tab="quest" aria-selected="false"><i data-ic="quest" data-sz="24"></i>임무<em class="dotnew" id="questNew" hidden></em></button>
   </nav>
 
@@ -84,17 +84,15 @@
     <div id="dungeons"></div>
   </section>
   <section class="panel" id="p-chest" hidden>
-    <div class="chestart" aria-hidden="true">
-      <div class="rays"></div>
-      <i data-ic="chest" data-sz="108" class="bigchest"></i>
-    </div>
-    <div class="chestbtns">
-      <button class="btn r" id="chest1"><i data-ic="gem"></i>1회 열기 · 50</button>
-      <button class="btn r" id="chest11"><i data-ic="gem"></i>10+1회 열기 · 500</button>
-      <button class="btn w" id="chestAd">광고 보고 무료 상자</button>
-    </div>
-    <table class="odds"><caption>장비 상자 확률 안내</caption><tbody id="odds"></tbody></table>
-    <p class="note">보석은 보스 처치, 임무, 매일 출석으로 받아요. 현금으로 사는 상품은 없어요.</p>
+    <h3 class="qh">머지 주방 <small>같은 재료를 겹치면 합쳐져요</small></h3>
+    <div class="orders" id="orders"></div>
+    <div class="mgbar" id="mgbar"></div>
+    <div class="board" id="board" style="--cols:6"></div>
+    <div class="mginfo" id="mginfo"></div>
+    <h3 class="qh">오븐 <small>반죽 하나에 장비 하나</small></h3>
+    <div class="oven" id="oven"></div>
+    <table class="odds"><caption id="oddsCap">장비 확률 안내</caption><tbody id="odds"></tbody></table>
+    <p class="note">반죽은 손님 주문으로, 보석은 보스·임무·출석으로 받아요. 현금으로 사는 상품은 없어요.</p>
   </section>
   <section class="panel" id="p-quest" hidden>
     <h3 class="qh">메인 임무</h3><div id="mainq"></div>
